@@ -1,0 +1,37 @@
+module Decidim
+  module MinorsAuth
+    class RegistrationMinorsForm < ::Decidim::RegistrationForm
+
+      FORMAT_NO_CHECK_DIGIT = /([A-Z]{6})([\dL-V]{2})([ABCDEHLMPRST])([\dL-V]{2})([A-Z][\dL-V]{3})/
+      FORMAT = /#{FORMAT_NO_CHECK_DIGIT}([A-Z])/
+
+      MONTHS = {
+        'A' => 1, 'B' => 2, 'C' => 3, 'D' => 4,
+        'E' => 5, 'H' => 6, 'L' => 7, 'M' => 8,
+        'P' => 9, 'R' =>10, 'S' =>11, 'T' => 12
+      }
+
+      attribute :fiscal_code, String
+
+      validates :fiscal_code, presence: true
+      validate :valid_fiscal_code
+      validate :minor_fiscal_code
+
+
+      private
+
+      def valid_fiscal_code
+        errors.add :fiscal_code, I18n.t("decidim.devise.failure.invalid_fiscal_code") unless fiscal_code =~ FORMAT
+      end
+
+      def minor_fiscal_code
+        errors.add :fiscal_code, I18n.t("decidim.devise.failure.registration_reserved_minor") unless birth_date && (birth_date < (Time.now - 16.years) && birth_date > (Time.now - 18.years))
+      end
+
+      def birth_date
+        Date.parse("#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02d" % fiscal_code[9..10]}") rescue nil
+      end
+
+    end
+  end
+end

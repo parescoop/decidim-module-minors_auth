@@ -10,13 +10,37 @@ module Decidim
       isolate_namespace Decidim::MinorsAuth
 
       routes do
-        # Add engine routes here
-        # resources :minors_auth
-        # root to: "minors_auth#index"
+        devise_scope :user do
+          match(
+            "/users/sign_up",
+            to: "registrations#new",
+            via: [:get]
+          )
+          match(
+            "/users",
+            to: "registrations#create",
+            via: [:post]
+          )
+        end
+      end
+
+      initializer "decidim_minors_auth.mount_routes", before: :add_routing_paths do
+        Decidim::Core::Engine.routes.prepend do
+          mount Decidim::MinorsAuth::Engine => "/"
+        end
       end
 
       initializer "MinorsAuth.webpacker.assets_path" do
         Decidim.register_assets_path File.expand_path("app/packs", root)
+      end
+
+
+      overrides = "#{Decidim::MinorsAuth::Engine.root}/app/overrides"
+      config.to_prepare do
+        Rails.autoloaders.main.ignore(overrides)
+        Dir.glob("#{overrides}/**/*_override.rb").each do |override|
+          load override
+        end
       end
     end
   end

@@ -1,0 +1,18 @@
+---
+it:
+  activemodel:
+    attributes:
+      user:
+        fiscal_code: Codice fiscale
+  decidim:
+    devise:
+      failure:
+        invalid_fiscal_code: Codice fiscale non valido
+        registration_reserved_minor: La registrazione è riservata per utenti con età compresa tra i 16 e i 18 anni. Tutti gli utenti maggiorenni devo loggarsi con SPID, CIE o CNS
+    system:
+      organizations:
+        users_registration_mode:
+          minors: Permetti ai partecipanti di registrarsi solo con età compresa tra i 16 e i 18 anni controllando il codice fiscale
+    components:
+      minors_auth:
+        name: Autorizzazione Minorenni

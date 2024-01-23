@@ -1,6 +1,18 @@
 ---
 en:
+  activemodel:
+    attributes:
+      user:
+        fiscal_code: Fiscal code
   decidim:
+    devise:
+      failure:
+        invalid_fiscal_code: Invalid fiscal code
+        registration_reserved_minor: Registration is reserved for users aged between 16 and 18. All adult users must log in with SPID, CIE or CNS
+    system:
+      organizations:
+        users_registration_mode:
+          minors: Allow partecipants to register and login only with age between 16 and 18 years old checking fiscal code
     components:
       minors_auth:
-        name: MinorsAuth
+        name: Minors Auth

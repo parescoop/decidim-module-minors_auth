@@ -1,30 +1,24 @@
 # Decidim::MinorsAuth
 
-A module to allow authentication for minors between 16 and 18 years old with verification of the italian fiscal code.
+Un modulo che permette l'autenticazione di minorenni di età compresa tra i 16 e i 18 anni attraverso la verifica del codice fiscale.
 
-## Usage
-
-MinorsAuth will be available as a Component for a Participatory
-Space.
-
-## Installation
-
-Add this line to your application's Gemfile:
+## Installazione
+Aggiungi al tuo Gemfile
 
 ```ruby
-gem "decidim-minors_auth"
+gem 'decidim-minors_auth'
 ```
 
-And then execute:
-
+ed esegui dal terminale
 ```bash
-bundle
+$ bundle install
+$ bundle exec rails decidim_minors_auth:install:migrations
+$ bundle exec rails db:migrate
+$ bundle exec rake assets:precompile # DA VERIFICARE
 ```
 
-## Contributing
+## Contributori
+Gem sviluppata da [Kapusons](https://www.kapusons.it) per [Pares](https://pares.it).
 
-See [Decidim](https://github.com/decidim/decidim).
-
-## License
-
-This engine is distributed under the GNU AFFERO GENERAL PUBLIC LICENSE.
+## Licenza
+Vedi [LICENSE-AGPLv3.txt](LICENSE-AGPLv3.txt).
