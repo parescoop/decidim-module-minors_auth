@@ -1,0 +1,23 @@
+require 'decidim/minors_auth/utils'
+
+module Decidim
+  module MinorsAuth
+    module Verification
+      class AuthorizationsController < ::Decidim::Verifications::ApplicationController
+
+        def new
+          redirect_to(decidim.account_path, flash: { error: I18n.t('.new.missing', scope: 'decidim.authorizations') }) && return unless current_user.fiscal_code
+
+          handler = Decidim::MinorsAuth::Utils.run_cf_authorization(current_user, current_user.fiscal_code)
+          if handler && handler.valid? && Decidim::Authorization.find_by(user: handler.user, name: handler.handler_name).try(:granted?)
+            redirect_to(decidim_verifications.authorizations_path, flash: { notice: I18n.t('.new.granted', scope: 'decidim.authorizations') }) && return
+          end
+
+          message = handler.errors.messages.dig(:document_number).last rescue I18n.t('.new.ungranted', scope: 'decidim.authorizations')
+          redirect_to(decidim_verifications.authorizations_path, flash: { error: message })
+
+        end
+      end
+    end
+  end
+end

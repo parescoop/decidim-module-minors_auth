@@ -5,10 +5,87 @@ en:
       user:
         fiscal_code: Fiscal code
   decidim:
+    authorizations:
+      new:
+        missing: "Fill in the fiscal code and try again"
+        granted: "Fiscal code verification completed successfully."
+        ungranted: "An error occurred while verifying your fiscal code"
+    authorization_handlers:
+      cf_authorization_handler:
+        name: "Check fiscale code over 16 years old"
+        explanation: "Get permission to vote"
+        errors:
+          not_in_list: The fiscal code is not present in the residents or city user list
+          already_voted: The user has already voted offline
+          generic_error: An error occurred, please enter your fiscal code into your account
+    admin:
+      models:
+        user:
+          fields:
+            roles:
+              vote_manager: Vote manager
+      menu:
+        minors_auth: Fiscal code authorization
     devise:
       failure:
-        invalid_fiscal_code: Invalid fiscal code
+        invalid_fiscal_code_list: "Invalid fiscal code list: %{list}"
+        invalid_fiscal_code: invalid
         registration_reserved_minor: Registration is reserved for users aged between 16 and 18. All adult users must log in with SPID, CIE or CNS
+    minors_auth:
+      form:
+        title: Edit the authorization of fiscal codes
+        cf_residenti: Fiscal codes of residents
+        cf_residenti_file: Import file fiscal codes of residents
+        cf_non_residenti: Fiscal codes of non-residents
+        cf_non_residenti_file: Import file fiscal codes of non-residents
+        cf_offline_votes: Fiscal codes of those who voted offline
+        cf_offline_votes_file: Import file fiscal codes of those who voted offline
+        help: "Compilation guide"
+      admin:
+        minors_auth:
+          list:
+            close: Close
+            empty_list: Empty fiscal code list
+            list:
+              cf_offline_votes: List of fiscal codes who voted offline
+              cf_non_residenti: List of fiscal codes for non-residents
+              cf_residenti: List of fiscal codes for residents
+          check:
+            close: Close
+            empty_list: Empty fiscal code list
+            title: "Check fiscale code over 16 years old"
+            need_complete_dates: Fill in and save the voting dates correctly
+            voted_online_already: "USER VOTED ONLINE - Voting NOT authorized"
+            voted_offline_already: "USER VOTED OFFLINE - Voting NOT authorized"
+            user_authorized_online_but_not_voted: "User already authorized online. Voting AUTHORIZED (Warning: authorization will be removed after voting)"
+            user_authorized_resident: "User present in the resident list. Voting AUTHORIZED"
+            user_authorized_city_user: "User present in the city_user list. Voting AUTHORIZED"
+            vote_not_authorized: "User not present in the lists. Voting NOT authorized"
+            vote_confirmed: "OFFLINE vote confirmed."
+            confirm: Confirm vote
+          form:
+            search_authorization: Check if you can vote offline via fiscal code
+            placeholder: Type fiscal code and press enter
+            help_title: "Compilation guide"
+            help_html: "Enter the fiscale codes manually or via CSV import. Uploading the file overwrites any fiscal code entered manually"
+            vote_start_at: Vote start at
+            vote_end_at: Vote end at
+            cf_residenti: Add a fiscal codes of residents
+            cf_residenti_file: Import file fiscal codes of residents
+            cf_non_residenti: Add a fiscal codes of non-residents
+            cf_non_residenti_file: Import file fiscal codes of non-residents
+            cf_offline_votes: Add a fiscal codes of those who voted offline
+            cf_offline_votes_file: Import file fiscal codes of those who voted offline
+            show_all: Show all
+            download_csv: Download CSV
+          edit:
+            title: Edit configuration
+            save: Save
+          update:
+            success: Authorization setting successfully updated.
+            error: Error updating authorization setting.
+          index:
+            title: Test
     system:
       organizations:
         users_registration_mode:

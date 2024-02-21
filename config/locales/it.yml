@@ -5,10 +5,87 @@ it:
       user:
         fiscal_code: Codice fiscale
   decidim:
+    authorizations:
+      new:
+        missing: "Compila il codice fiscale e riprova"
+        granted: "Verifica del codice fiscale completata con successo."
+        ungranted: "Si è verificato un errore durante la verifica del codice fiscale"
+    authorization_handlers:
+      cf_authorization_handler:
+        name: "Verifica codice fiscale maggiori di 16 anni"
+        explanation: "Ottieni l'autorizzazione a poter votare"
+        errors:
+          not_in_list: Il codice fiscale non è presente nell'elenco dei residenti o dei city user
+          already_voted: L'utente che ha già votato offline non può essere autorizzato nuovamente
+          generic_error: Si è verificato un errore, si prega di inserire il proprio codice fiscale nell'account
+    admin:
+      models:
+        user:
+          fields:
+            roles:
+              vote_manager: Gestore dei voti offline
+      menu:
+        minors_auth: Autorizzazione codice fiscale
     devise:
       failure:
-        invalid_fiscal_code: Codice fiscale non valido
+        invalid_fiscal_code_list: "I seguenti codici sono invalidi: %{list}"
+        invalid_fiscal_code: non valido
         registration_reserved_minor: La registrazione è riservata per utenti con età compresa tra i 16 e i 18 anni. Tutti gli utenti maggiorenni devo loggarsi con SPID, CIE o CNS
+    minors_auth:
+      form:
+        title: Modifica l'autorizzazione dei codici fiscali
+        cf_residenti: Codici fiscali dei residenti
+        cf_residenti_file: Import file codice fiscali dei residenti
+        cf_non_residenti: Codici fiscali dei non residenti
+        cf_non_residenti_file: Import file codice fiscali dei non residenti
+        cf_offline_votes: Codice fiscali di chi ha votato offline
+        cf_offline_votes_file: Import file codice fiscali dei cittadini che hanno votato offline
+        help: "Guida alla compilazione"
+      admin:
+        minors_auth:
+          list:
+            close: Chiudi
+            empty_list: Nessun codice fiscale presente
+            list:
+              cf_offline_votes: Lista codici fiscali che hanno votato offline
+              cf_non_residenti: Lista codici fiscali dei non residenti
+              cf_residenti: Lista codici fiscali dei residenti
+          check:
+            close: Close
+            empty_list: Empty fiscal code list
+            title: Verifica codice fiscale maggiori di 16 anni
+            need_complete_dates: Compilare e salvare correttamente le date di votazione
+            voted_online_already: "L'UTENTE HA VOTATO ONLINE - Voto NON autorizzato"
+            voted_offline_already: "L'UTENTE HA VOTATO OFFLINE - Voto NON autorizzato"
+            user_authorized_online_but_not_voted: "Utente già autorizzato online. Voto AUTORIZZATO (Warning: l'autorizzazione verrà rimossa dopo il voto)"
+            user_authorized_resident: "Utente presente nella lista residenti. Voto AUTORIZZATO"
+            user_authorized_city_user: "Utente presente nella lista city_user. Voto AUTORIZZATO"
+            vote_not_authorized: "Utente non presente nelle liste. Voto NON autorizzato"
+            vote_confirmed: "Voto OFFLINE confermato."
+            confirm: Conferma voto
+          form:
+            search_authorization: Verifica se può votare offline tramite codice fiscale
+            placeholder: Digita il codice fiscale e premi invio. Non dimenticarti di salvare le modifiche
+            help_title: "Guida alla compilazione"
+            help_html: "Inserisci i codici fiscali manualmente o tramite import CSV. L'upload del file sovrascrive ogni codice fiscale inserito manualmente"
+            vote_start_at: Data inizio votazione
+            vote_end_at: Data fine votazione
+            cf_residenti: Aggiungi un codice fiscale ai residenti
+            cf_residenti_file: Import file codice fiscali dei residenti
+            cf_non_residenti: Aggiungi un codice fiscale ai non residenti
+            cf_non_residenti_file: Import file codice fiscali dei non residenti
+            cf_offline_votes: Aggiungi un codice fiscale a chi ha votato offline
+            cf_offline_votes_file: Import file codice fiscali dei cittadini che hanno votato offline
+            show_all: Visualizza tutti
+            download_csv: Download CSV
+          edit:
+            title: Modifica le configurazioni
+            save: Salva modifiche
+          update:
+            success: Configurazioni autorizzazione codice fiscale salvate correttamente.
+            error: Errore durante il salvataggio delle configurazioni.
+          index:
+            title: Test
     system:
       organizations:
         users_registration_mode:

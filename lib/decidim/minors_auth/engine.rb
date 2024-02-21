@@ -24,6 +24,10 @@ module Decidim
         end
       end
 
+      initializer "decidim_minors_auth.webpacker.assets_path" do
+        Decidim.register_assets_path File.expand_path("app/packs", root)
+      end
+
       initializer "decidim_minors_auth.mount_routes", before: :add_routing_paths do
         Decidim::Core::Engine.routes.prepend do
           mount Decidim::MinorsAuth::Engine => "/"

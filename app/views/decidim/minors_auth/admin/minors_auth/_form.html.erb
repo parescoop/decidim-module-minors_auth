@@ -1,0 +1,115 @@
+<div class="card">
+  <div class="card-divider">
+    <h2 class="card-title flex--sbc">
+      <div>
+        <%= t "decidim.minors_auth.form.title" %>
+
+        <a data-toggle="help-panel" class="label secondary">
+          <%= icon("info") %>
+          <%= t "decidim.minors_auth.form.help" %>
+        </a>
+      </div>
+    </h2>
+  </div>
+
+  <div class="card-section">
+    <div id="help-panel" class="callout help-text hide" data-toggler=".hide">
+      <p><strong><%= t ".help_title" %></strong></p>
+      <%= t ".help_html" %>
+    </div>
+
+    <div class="row column">
+      <%= form.date_field :vote_start_at, label: t(".vote_start_at") %>
+      <%= form.date_field :vote_end_at, label: t(".vote_end_at") %>
+    </div>
+    <div class="card ">
+      <div class="card-divider ">
+        <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_residenti") %></h2>
+      </div>
+      <div class="card-section">
+        <div class="row column">
+          <%= link_to t(".show_all"), 'javascript: void(0);', data: { toggle: "cfs", open: "show-cfs", "open-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_residenti)}  %>
+          -
+          <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_residenti) %>
+        </div>
+        <div class="row column">
+          <%= form.select :cf_residenti, form.object.cf_residenti, { label: t(".cf_residenti") }, { class: "js-tags-container", multiple: true, placeholder: t('.placeholder') } %>
+        </div>
+        <div class="row column">
+          <%= form.file_field :cf_residenti_file, label: t(".cf_residenti_file") %>
+        </div>
+      </div>
+    </div>
+    <div class="card ">
+      <div class="card-divider ">
+        <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_non_residenti") %></h2>
+      </div>
+      <div class="card-section">
+        <div class="row column">
+          <%= link_to t(".show_all"), 'javascript: void(0);', data: { toggle: "cfs", open: "show-cfs", "open-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_non_residenti)}  %>
+          -
+          <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_non_residenti) %>
+        </div>
+        <div class="row column">
+          <%= form.select :cf_non_residenti, form.object.cf_non_residenti, { label: t(".cf_non_residenti") }, { class: "js-tags-container", multiple: true, placeholder: t('.placeholder') } %>
+        </div>
+        <div class="row column">
+          <%= form.file_field :cf_non_residenti_file, label: t(".cf_non_residenti_file") %>
+        </div>
+      </div>
+    </div>
+    <div class="card ">
+      <div class="card-divider ">
+        <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_offline_votes") %></h2>
+      </div>
+      <div class="card-section">
+        <div class="row column">
+          <%= link_to t(".show_all"), 'javascript: void(0);', data: { toggle: "cfs", open: "show-cfs", "open-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_offline_votes)}  %>
+          -
+          <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_offline_votes) %>
+        </div>
+        <div class="row column">
+          <%= form.text_field :search_authorization, label: t(".search_authorization"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
+            data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_auth_check_path } %>
+        </div>
+        <div class="row column" >
+          <%= form.select :cf_offline_votes, form.object.cf_offline_votes, { label: t(".cf_offline_votes") }, { class: "js-tags-container", multiple: true, placeholder: t('.placeholder') } %>
+        </div>
+        <div class="row column" style="display: none;">
+          <%= form.file_field :cf_offline_votes_file, label: t(".cf_offline_votes_file") %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    $(document).ready(()=>{
+        $("form.edit_minors_auth").keypress(function (event) {
+            if (event.keyCode == 13) {
+            }
+        });
+        $("input#minors_auth_search_authorization").keypress(function (event) {
+            if (event.keyCode == 13) {
+                event.preventDefault();
+                const link = event.currentTarget;
+                const $modal = $(`#show-cfs`);
+                $modal.html("<div class='loading-spinner'></div>");
+                $.ajax({
+                    type: "get",
+                    url: link.dataset.minorsAuthOpenUrl,
+                    data: { fiscal_code: event.currentTarget.value },
+                    success: (html) => {
+                        const $html = $(html);
+                        $modal.html($html);
+                        $modal.foundation("open");
+                    },
+                    error: function (request, status, error) {
+                        $modal.html(`<h3>${status}</h3><p>${error}</p>`);
+                    }
+                });
+
+            }
+        });
+    });
+</script>

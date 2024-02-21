@@ -1,0 +1,73 @@
+<div class="reveal__header">
+  <h3 class="reveal__title"><%= t(".title") %></h3>
+  <button class="close-button" data-close aria-label="close"
+          type="button">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<% if current_setting.vote_start_at.nil? || current_setting.vote_end_at.nil? %>
+  <div class="row">
+    <div class="columns medium-4 medium-centered">
+      <%= t('.need_complete_dates') %>
+      <div class="button--double form-general-submit">
+        <button class="button" type="button" data-close aria-label="close">
+          <%= t('.close') %>
+        </button>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <% if @votes.present? %>
+    <div class="row">
+      <div class="columns medium-4 medium-centered">
+        <%= t('.voted_online_already') %>
+        <div class="button--double form-general-submit">
+          <button class="button" type="button" data-close aria-label="close">
+            <%= t('.close') %>
+          </button>
+        </div>
+      </div>
+    </div>
+  <% elsif @votes_offline %>
+    <div class="row">
+      <div class="columns medium-4 medium-centered">
+        <%= t('.voted_offline_already') %>
+        <div class="button--double form-general-submit">
+          <button class="button" type="button" data-close aria-label="close">
+            <%= t('.close') %>
+          </button>
+        </div>
+      </div>
+    </div>
+  <% elsif @auths.present? || current_setting.cf_residenti.include?(@current_cf) || current_setting.cf_non_residenti.include?(@current_cf) %>
+    <div class="row">
+      <div class="columns medium-4 medium-centered">
+        <% if @auths.present? %>
+          <%= t('.user_authorized_online_but_not_voted') %>
+        <% elsif current_setting.cf_residenti.include?(@current_cf) %>
+          <%= t('.user_authorized_resident') %>
+        <% elsif current_setting.cf_non_residenti.include?(@current_cf) %>
+          <%= t('.user_authorized_city_user') %>
+        <% end %>
+        <div class="button--double form-general-submit">
+          <%= link_to t(".confirm"), decidim_admin_minors_auth.minors_auth_vote_path(fiscal_code: @current_cf), class: 'button' %>
+          <button class="button" type="button" data-close aria-label="close">
+            <%= t('.close') %>
+          </button>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <div class="row">
+      <div class="columns medium-4 medium-centered">
+        <%= t('.vote_not_authorized') %>
+        <div class="button--double form-general-submit">
+          <button class="button" type="button" data-close aria-label="close">
+            <%= t('.close') %>
+          </button>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

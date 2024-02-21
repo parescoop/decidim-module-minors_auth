@@ -17,8 +17,13 @@ module Decidim
       validate :valid_fiscal_code
       validate :minor_fiscal_code
 
+      validate :fiscal_code_unique_in_organization
 
       private
+
+      def fiscal_code_unique_in_organization
+        errors.add :fiscal_code, :taken if valid_users.find_by(fiscal_code: fiscal_code, organization: current_organization).present?
+      end
 
       def valid_fiscal_code
         errors.add :fiscal_code, I18n.t("decidim.devise.failure.invalid_fiscal_code") unless fiscal_code =~ FORMAT

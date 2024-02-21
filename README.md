@@ -14,8 +14,12 @@ ed esegui dal terminale
 $ bundle install
 $ bundle exec rails decidim_minors_auth:install:migrations
 $ bundle exec rails db:migrate
-$ bundle exec rake assets:precompile # DA VERIFICARE
+$ bundle exec rake assets:precompile
 ```
+## Contributori
+Nelle configurazioni di sistema (/system) abilitare l'autenticazione per i minorenni.
+Aggiungere tra i MIME type predefiniti consentiti "text/csv".
+
 
 ## Contributori
 Gem sviluppata da [Kapusons](https://www.kapusons.it) per [Pares](https://pares.it).

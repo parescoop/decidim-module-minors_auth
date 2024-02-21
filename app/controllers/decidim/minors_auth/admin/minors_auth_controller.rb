@@ -1,0 +1,81 @@
+module Decidim
+  module MinorsAuth
+    module Admin
+      class MinorsAuthController < MinorsAuth::Admin::ApplicationController
+        layout "decidim/admin/settings"
+
+        before_action :cfs, only: [:download, :list]
+
+        register_permissions(::Decidim::Admin::ApplicationController,
+                             Decidim::MinorsAuth::VoteManagerPermissions)
+
+        def edit
+          enforce_permission_to :vote_manager, :organization, organization: current_organization
+          #enforce_permission_to :update, :admin_setting, setting: current_setting
+          @form = form(MinorsAuthForm).from_model(current_setting, setting: current_setting)
+        end
+
+        def update
+          enforce_permission_to :vote_manager, :organization, setting: current_setting
+          @form = form(MinorsAuthForm).from_params(params, setting: current_setting)
+
+          UpdateSetting.call(@form, current_setting, current_user) do
+            on(:ok) do
+              flash[:notice] = I18n.t("minors_auth.update.success", scope: "decidim.minors_auth.admin")
+              redirect_to decidim_admin_minors_auth.edit_minors_auth_path(id: current_setting)
+            end
+
+            on(:invalid) do
+              flash.now[:alert] = I18n.t("minors_auth.update.error", scope: "decidim.minors_auth.admin")
+              render :edit
+            end
+          end
+        end
+
+        def list
+          enforce_permission_to :vote_manager, :organization, setting: current_setting
+          render :list, layout: false
+        end
+
+        def check
+          enforce_permission_to :vote_manager, :organization, setting: current_setting
+          if current_setting.vote_start_at.present? && current_setting.vote_end_at.present?
+            @current_cf = params[:fiscal_code].try(:upcase)
+            handler = Decidim::AuthorizationHandler.handler_for("cf_authorization_handler", { user: current_user, document_number: @current_cf })
+            @auths = Decidim::Authorization.where(unique_id: handler.unique_id).pluck(:decidim_user_id)
+            @votes = Decidim::Budgets::Order.where(decidim_user_id: @auths, checked_out_at: current_setting.vote_start_at.to_datetime.beginning_of_day..current_setting.vote_end_at.to_datetime.end_of_day)
+            @votes_offline = current_setting.cf_offline_votes.include?(@current_cf)
+          end
+          render :check, layout: false
+        end
+
+        def vote
+          enforce_permission_to :vote_manager, :organization, setting: current_setting
+          @current_cf = params[:fiscal_code].try(:upcase)
+          handler = Decidim::AuthorizationHandler.handler_for("cf_authorization_handler", { user: current_user, document_number: @current_cf })
+          @auths = Decidim::Authorization.where(unique_id: handler.unique_id)
+          @auths.destroy_all
+          current_setting.cf_offline_votes << @current_cf
+          current_setting.save
+          flash[:notice] = I18n.t("minors_auth.check.vote_confirmed", scope: "decidim.minors_auth.admin")
+          redirect_to decidim_admin_minors_auth.edit_minors_auth_path(id: current_setting)
+        end
+
+        def download
+          enforce_permission_to :vote_manager, :organization, setting: current_setting
+          send_data CSV.generate(write_headers: false) { |csv| @cfs.each { |a| csv << [a] } }, type: 'text/csv; charset=utf-8; header=present', disposition: "attachment; filename=#{params[:type]}.csv"
+        end
+
+        def current_setting
+          @current_setting ||= current_organization.minors_auth_setting
+        end
+        helper_method :current_setting
+
+        def cfs
+          @cfs ||= current_setting.send(params[:type])
+        end
+
+      end
+    end
+  end
+end

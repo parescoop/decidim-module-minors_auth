@@ -5,6 +5,8 @@ require 'deface'
 require "decidim/minors_auth/admin"
 require "decidim/minors_auth/engine"
 require "decidim/minors_auth/admin_engine"
+require "decidim/minors_auth/verification/engine"
+require "decidim/minors_auth/authorizable"
 
 module Decidim
 

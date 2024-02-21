@@ -1,0 +1,28 @@
+/* css for decidim_minors_auth */
+
+label[for="minors_auth_cf_residenti"],
+label[for="minors_auth_cf_non_residenti"],
+label[for="minors_auth_cf_offline_votes"],
+label[for="minors_auth_vote_start_at"],
+label[for="minors_auth_vote_end_at"] {
+  .bootstrap-tagsinput input {
+    width: 100%;
+  }
+  .form-error.is-visible {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+label[for="minors_auth_vote_start_at"],
+label[for="minors_auth_vote_end_at"] {
+  input {
+    margin-bottom: 0;
+  }
+}
+
+#show-cfs {
+  width: 100% !important;
+  .cfs {
+    font-size: 12px;
+  }
+}

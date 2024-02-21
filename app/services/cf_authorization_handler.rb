@@ -1,0 +1,63 @@
+# frozen_string_literal: true
+require "digest/md5"
+
+class CfAuthorizationHandler < Decidim::AuthorizationHandler
+  include ActionView::Helpers::SanitizeHelper
+
+  AVAILABLE_GENDERS = %w(man woman non_binary)
+
+  attribute :document_number, String
+  attribute :document_type, Symbol
+  attribute :scope_id, Integer
+  attribute :date_of_birth, Date
+  attribute :gender, String
+
+  attribute :education_type, Symbol
+
+  attribute :allow_data, Integer
+  attribute :intro_text, String
+
+  validate :verify_fiscal_code
+  def metadata
+    super.merge(
+      extras: {
+        gender: document_number[9,2].to_i > 40 ? 'woman' : 'man',
+        age: birth_date
+      }
+    )
+  end
+
+  def birth_date
+    Date.parse("#{document_number[6..7]}-#{"%02d" % Decidim::AccountForm::MONTHS[document_number[8].chr]}-#{"%02d" % document_number[9..10]}") rescue nil
+  end
+
+
+  def unique_id
+    Digest::MD5.hexdigest(
+      "#{document_number&.upcase}-#{Rails.application.secrets.secret_key_base}"
+    )
+  end
+
+  private
+
+  def verify_fiscal_code
+    if document_number.blank?
+      errors.add(:document_number, I18n.t(".generic_error", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
+    else
+      document_number.upcase!
+      settings = user.organization.minors_auth_setting
+      cf_residenti_list = settings.cf_residenti
+      cf_non_residenti_list = settings.cf_non_residenti
+      cf_offline_votes_list = settings.cf_offline_votes
+
+      if !cf_residenti_list.include?(document_number) && !cf_non_residenti_list.include?(document_number)
+        errors.add(:document_number, I18n.t(".not_in_list", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
+      end
+
+      if cf_offline_votes_list.include?(document_number)
+        errors.add(:document_number, I18n.t(".already_voted", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
+      end
+    end
+  end
+
+end

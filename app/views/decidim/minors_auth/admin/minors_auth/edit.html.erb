@@ -1,0 +1,9 @@
+<%= decidim_form_for(@form, url: decidim_admin_minors_auth.minors_auth_path(id: @current_setting), method: :put) do |f| %>
+  <%= render partial: "form", object: f, locals: { title: t(".title") } %>
+
+  <div class="button--double form-general-submit">
+    <%= f.submit t(".save") %>
+  </div>
+<% end %>
+
+<div class="reveal" id="show-cfs" data-reveal></div>

@@ -1,0 +1,23 @@
+<div class="reveal__header">
+  <h3 class="reveal__title"><%= t(".list.#{params[:type]}") %></h3>
+  <button class="close-button" data-close aria-label="close"
+          type="button">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div class="row">
+  <div class="columns medium-4 medium-centered">
+    <% if @cfs.present? %>
+      <p class="cfs"><%= @cfs.join(", ") %></p>
+    <% else %>
+      <%= t('.empty_list') %>
+    <% end %>
+
+    <div class="button--double form-general-submit">
+      <button class="button" type="button" data-close aria-label="close">
+        <%= t('.close') %>
+      </button>
+    </div>
+  </div>
+</div>
