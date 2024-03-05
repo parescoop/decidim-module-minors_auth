@@ -45,11 +45,13 @@ module Decidim
         end
         Decidim.menu :admin_settings_menu do |menu|
           setting = current_organization.minors_auth_setting ? current_organization.minors_auth_setting : current_organization.create_minors_auth_setting
-          menu.item I18n.t("menu.minors_auth", scope: "decidim.admin"),
-                    decidim_admin_minors_auth.edit_minors_auth_path(id: setting),
-                    position: 7,
-                    if: allowed_to?(:update, :organization, {organization: current_organization}, [::Decidim::Admin::Permissions, Decidim::MinorsAuth::VoteManagerPermissions])
+          menu.add_item :minors_auth_settings,
+                        I18n.t("menu.minors_auth", scope: "decidim.admin"),
+                        decidim_admin_minors_auth.edit_minors_auth_path(id: setting),
+                        position: 7,
+                        if: allowed_to?(:update, :organization, {organization: current_organization}, [::Decidim::Admin::Permissions, Decidim::MinorsAuth::VoteManagerPermissions])
           if current_user.roles.include?("vote_manager")
+            menu.remove_item(:privacy_settings)
             menu.remove_item(:edit_organization)
             menu.remove_item(:edit_organization_appearance)
             menu.remove_item(:edit_organization_homepage)

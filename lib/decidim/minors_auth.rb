@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 require 'deface'
+begin
+  require 'decidim/federa'
+rescue LoadError
+end
 
 require "decidim/minors_auth/admin"
 require "decidim/minors_auth/engine"

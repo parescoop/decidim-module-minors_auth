@@ -18,7 +18,7 @@
       <%= t ".help_html" %>
     </div>
 
-    <div class="row column">
+    <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
       <%= form.date_field :vote_start_at, label: t(".vote_start_at") %>
       <%= form.date_field :vote_end_at, label: t(".vote_end_at") %>
     </div>
@@ -32,10 +32,10 @@
           -
           <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_residenti) %>
         </div>
-        <div class="row column">
+        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
           <%= form.select :cf_residenti, form.object.cf_residenti, { label: t(".cf_residenti") }, { class: "js-tags-container", multiple: true, placeholder: t('.placeholder') } %>
         </div>
-        <div class="row column">
+        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
           <%= form.file_field :cf_residenti_file, label: t(".cf_residenti_file") %>
         </div>
       </div>
@@ -50,10 +50,10 @@
           -
           <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_non_residenti) %>
         </div>
-        <div class="row column">
+        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
           <%= form.select :cf_non_residenti, form.object.cf_non_residenti, { label: t(".cf_non_residenti") }, { class: "js-tags-container", multiple: true, placeholder: t('.placeholder') } %>
         </div>
-        <div class="row column">
+        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
           <%= form.file_field :cf_non_residenti_file, label: t(".cf_non_residenti_file") %>
         </div>
       </div>

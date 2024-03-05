@@ -93,3 +93,7 @@ it:
     components:
       minors_auth:
         name: Autorizzazione Minorenni
+  devise:
+    failure:
+      user:
+        invalid_due_fiscal_code: La login è riservata per utenti con età compresa tra i 16 e i 18 anni. Tutti gli utenti maggiorenni devo loggarsi con SPID, CIE o CNS

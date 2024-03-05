@@ -93,3 +93,7 @@ en:
     components:
       minors_auth:
         name: Minors Auth
+  devise:
+    failure:
+      user:
+        invalid_due_fiscal_code: Login is reserved for users aged between 16 and 18. All adult users must log in with SPID, CIE or CNS
