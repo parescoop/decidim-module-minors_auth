@@ -66,7 +66,7 @@
           <%= form.text_field :search_authorization, label: t(".search_authorization"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
             data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_auth_check_path } %>
         </div>
-        <div class="row column" style="display: none;">
+        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
           <%= form.file_field :cf_offline_votes_file, label: t(".cf_offline_votes_file") %>
         </div>
       </div>
