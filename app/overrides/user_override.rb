@@ -2,8 +2,8 @@ module Decidim
   class User
 
     def valid_for_authentication?
-      if self.respond_to?(:fiscal_code) && self.fiscal_code.present?
-        return false unless minor_fiscal_code || admin? # Eccezione per gli admin
+      if self.respond_to?(:fiscal_code) && self.fiscal_code.present? && organization && organization.respond_to?(:users_registration_mode_minors?)
+        return false if !admin? && (organization.users_registration_mode_minors? && !minor_fiscal_code)
       end
       block_given? ? yield : true
     end
@@ -17,7 +17,7 @@ module Decidim
     end
 
     def unauthenticated_message
-      !minor_fiscal_code ? :invalid_due_fiscal_code : :invalid
+      organization.respond_to?(:users_registration_mode_minors?) && organization.users_registration_mode_minors? && !minor_fiscal_code ? :invalid_due_fiscal_code : :invalid
     end
 
   end
