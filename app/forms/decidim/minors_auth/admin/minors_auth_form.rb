@@ -52,7 +52,7 @@ module Decidim
           if cf_residenti_invalid.present?
             errors.add :"#{field_name}", I18n.t("decidim.devise.failure.invalid_fiscal_code_list", list: cf_residenti_invalid.join(', '))
           else
-            send("#{field_name}=", current_cfs)
+            send("#{field_name}=", send("#{field_name}_file").present? ? current_cfs : context[:setting].send("#{field_name}"))
           end
         end
       end
