@@ -23,6 +23,8 @@ module Decidim
         attribute :vote_end_at,                   Date
 
         attribute :search_authorization
+        attribute :add_city_user_cf
+        attribute :add_resident_cf
 
         validate :cf_validate!
         validates :vote_start_at, :vote_end_at, presence: true

@@ -22,7 +22,7 @@ module Decidim
     private
 
     def fiscal_code_unique_in_organization
-      errors.add :fiscal_code, :taken if UserBaseEntity.where(invitation_token: nil).find_by(fiscal_code: fiscal_code, organization: current_organization).present?
+      errors.add :fiscal_code, :taken if UserBaseEntity.where.not(id: current_user.try(:id) || []).where(invitation_token: nil).find_by(fiscal_code: fiscal_code, organization: current_organization).present?
     end
 
     def valid_fiscal_code
@@ -30,7 +30,11 @@ module Decidim
     end
 
     def minor_fiscal_code
-      errors.add :fiscal_code, I18n.t("decidim.devise.failure.registration_reserved_minor") unless birth_date && (birth_date < (Time.now - 16.years) && birth_date > (Time.now - 18.years))
+      if current_organization.users_registration_mode_minors?
+        errors.add :fiscal_code, I18n.t("decidim.devise.failure.registration_reserved_minor") unless birth_date && (birth_date < (Time.now - 16.years) && birth_date > (Time.now - 18.years))
+      else
+        errors.add :fiscal_code, I18n.t("decidim.devise.failure.registration_reserved_major") unless birth_date && (birth_date < (Time.now - 16.years))
+      end
     end
 
     def birth_date

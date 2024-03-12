@@ -14,6 +14,8 @@ module Decidim
         resources :minors_auth, only: [:edit, :update]
         match "/list/:type", to: "minors_auth#list", via: [:get], as: :minors_auth_list
         match "/check", to: "minors_auth#check", via: [:get], as: :minors_auth_check
+        match "/check_add_cfs", to: "minors_auth#check_add_cfs", via: [:get], as: :minors_check_add_cfs
+        match "/add_cfs", to: "minors_auth#add_cfs", via: [:get], as: :minors_add_cfs
         match "/vote", to: "minors_auth#vote", via: [:get], as: :minors_auth_vote
         match "/download/:type", to: "minors_auth#download", via: [:get], as: :minors_auth_download
         root to: "minors_auth#edit"

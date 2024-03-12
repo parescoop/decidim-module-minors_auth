@@ -14,7 +14,7 @@ module Decidim
       if @user.valid?
         @user.save!
         notify_followers
-        run_cf_authorization(@user, @user.fiscal_code)
+        Decidim::MinorsAuth::Utils.run_cf_authorization(@user, @user.fiscal_code)
         broadcast(:ok, @user.unconfirmed_email.present?)
       else
         @form.errors.add :avatar, @user.errors[:avatar] if @user.errors.has_key? :avatar

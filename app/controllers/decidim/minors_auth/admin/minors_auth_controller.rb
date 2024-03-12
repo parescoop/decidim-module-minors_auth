@@ -66,6 +66,24 @@ module Decidim
           send_data CSV.generate(write_headers: false) { |csv| @cfs.each { |a| csv << [a] } }, type: 'text/csv; charset=utf-8; header=present', disposition: "attachment; filename=#{params[:type]}.csv"
         end
 
+        def check_add_cfs
+          enforce_permission_to :vote_manager, :organization, setting: current_setting
+          @current_cf = params[:fiscal_code].try(:upcase) || ""
+          render :check_add_cfs, layout: false
+        end
+
+        def add_cfs
+          enforce_permission_to :vote_manager, :organization, setting: current_setting
+          @current_cf = params[:fiscal_code].try(:upcase) || ""
+          if @current_cf.present? && valid_cf?(@current_cf) && current_setting.update(params[:type] => cfs + [@current_cf])
+            flash[:notice] = I18n.t("minors_auth.check.cf_saved", scope: "decidim.minors_auth.admin")
+            redirect_to decidim_admin_minors_auth.edit_minors_auth_path(id: current_setting)
+          else
+            flash[:error] = I18n.t("minors_auth.check.cf_not_saved", scope: "decidim.minors_auth.admin")
+            redirect_to decidim_admin_minors_auth.edit_minors_auth_path(id: current_setting)
+          end
+        end
+
         def current_setting
           @current_setting ||= current_organization.minors_auth_setting
         end
@@ -73,6 +91,10 @@ module Decidim
 
         def cfs
           @cfs ||= current_setting.send(params[:type])
+        end
+
+        def valid_cf?(cf)
+          cf =~ Decidim::AccountForm::FORMAT
         end
 
       end

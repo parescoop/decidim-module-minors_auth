@@ -9,6 +9,12 @@ module Decidim
     class Engine < ::Rails::Engine
       isolate_namespace Decidim::MinorsAuth
 
+      initializer "decidim_minors_auth.overrides", after: "decidim.action_controller" do
+        config.to_prepare do
+          Decidim::Verifications::AuthorizationsController.include(Decidim::MinorsAuth::SkipFirstLogin)
+        end
+      end
+
       routes do
         devise_scope :user do
           match(
@@ -33,11 +39,6 @@ module Decidim
           mount Decidim::MinorsAuth::Engine => "/"
         end
       end
-
-      initializer "MinorsAuth.webpacker.assets_path" do
-        Decidim.register_assets_path File.expand_path("app/packs", root)
-      end
-
 
       overrides = "#{Decidim::MinorsAuth::Engine.root}/app/overrides"
       config.to_prepare do

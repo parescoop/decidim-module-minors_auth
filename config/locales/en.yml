@@ -4,6 +4,7 @@ en:
     attributes:
       user:
         fiscal_code: Fiscal code
+        fiscal_code_confirmation: Confirm fiscal code
   decidim:
     authorizations:
       new:
@@ -12,7 +13,7 @@ en:
         ungranted: "An error occurred while verifying your fiscal code"
     authorization_handlers:
       cf_authorization_handler:
-        name: "Check fiscale code over 16 years old"
+        name: "Check fiscale code"
         explanation: "Get permission to vote"
         errors:
           not_in_list: The fiscal code is not present in the residents or city user list
@@ -31,6 +32,8 @@ en:
         invalid_fiscal_code_list: "Invalid fiscal code list: %{list}"
         invalid_fiscal_code: invalid
         registration_reserved_minor: Registration is reserved for users aged between 16 and 18. All adult users must log in with SPID, CIE or CNS
+        registration_reserved_major: Registration is reserved for users over the age of 16.
+        fiscal_code_confirmation_message: '"Confirm fiscal code" does not match Fiscal code'
     minors_auth:
       form:
         title: Edit the authorization of fiscal codes
@@ -63,8 +66,12 @@ en:
             vote_not_authorized: "User not present in the lists. Voting NOT authorized"
             vote_confirmed: "OFFLINE vote confirmed."
             confirm: Confirm vote
+            cf_not_saved: The fiscal code was NOT saved correctly
+            cf_saved: The fiscal code has been saved successfully
           form:
             search_authorization: Check if you can vote offline via fiscal code
+            add_city_user_cf: Add city user fiscal code to list
+            add_resident_cf: Add resident fiscal code to list
             placeholder: Type fiscal code and press enter
             help_title: "Compilation guide"
             help_html: "Enter the fiscale codes manually or via CSV import. Uploading the file overwrites any fiscal code entered manually"
@@ -86,6 +93,18 @@ en:
             error: Error updating authorization setting.
           index:
             title: Test
+          check_add_cfs:
+            title: Add of the list
+            confirm: Confirm
+            close: Close
+            content: The following fiscal code %{fiscal_code} will be added to the list.
+      registrations:
+        new:
+          sign_up_minors: Are you a minor? Sign up
+          help: If you are between 16 and 18 years old %{link} here with your details. If you are an adult, log in with SPID, CIE or CNS.
+      sessions:
+        new:
+          help: Are you between 16 and 18 years old? If you are already registered, log in with your credentials, otherwise %{link}.
     system:
       organizations:
         users_registration_mode:
