@@ -14,7 +14,7 @@ it:
     authorization_handlers:
       cf_authorization_handler:
         name: "Verifica codice fiscale"
-        explanation: "Ottieni l'autorizzazione a poter votare"
+        explanation: "Ottieni l'autorizzazione"
         errors:
           not_in_list: Il codice fiscale non è presente nell'elenco dei residenti o dei city user
           already_voted: L'utente che ha già votato offline non può essere autorizzato nuovamente

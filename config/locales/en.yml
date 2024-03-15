@@ -14,7 +14,7 @@ en:
     authorization_handlers:
       cf_authorization_handler:
         name: "Check fiscale code"
-        explanation: "Get permission to vote"
+        explanation: "Get authorization"
         errors:
           not_in_list: The fiscal code is not present in the residents or city user list
           already_voted: The user has already voted offline
