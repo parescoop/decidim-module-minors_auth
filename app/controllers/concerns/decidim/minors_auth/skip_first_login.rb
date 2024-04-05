@@ -15,6 +15,10 @@ module Decidim
                 redirect_url: decidim.account_path
               )
             end
+          else
+            if unauthorized_methods.map(&:name).present? && unauthorized_methods.map(&:name).include?('cf_authorization_handler')
+              redirect_to decidim.root_path
+            end
           end
         end
       end
