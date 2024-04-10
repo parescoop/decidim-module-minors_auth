@@ -3,6 +3,12 @@ module Decidim
 
     before_update :remove_fiscal_code
 
+    MONTHS = {
+      'A' => 1, 'B' => 2, 'C' => 3, 'D' => 4,
+      'E' => 5, 'H' => 6, 'L' => 7, 'M' => 8,
+      'P' => 9, 'R' =>10, 'S' =>11, 'T' => 12
+    }
+
     def valid_for_authentication?
       if self.respond_to?(:fiscal_code) && self.fiscal_code.present? && organization && organization.respond_to?(:users_registration_mode_minors?)
         return false if !admin? && (organization.users_registration_mode_minors? && !minor_fiscal_code)
