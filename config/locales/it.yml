@@ -31,7 +31,7 @@ it:
       failure:
         invalid_fiscal_code_list: "I seguenti codici sono invalidi: %{list}"
         invalid_fiscal_code: non valido
-        registration_reserved_minor: La registrazione è riservata per utenti con età compresa tra i 16 e i 18 anni. Tutti gli utenti maggiorenni devo loggarsi con SPID, CIE o CNS
+        registration_reserved_minor: La registrazione con Email è riservata agli utenti con età compresa tra i 16 e i 18 anni. Gli utenti maggiorenni devo accedere con SPID, CIE o CNS
         registration_reserved_major: La registrazione è riservata per utenti con età superiore ai 16 anni.
         fiscal_code_confirmation_message: '"Conferma codice fiscale" non corrisponde a Codice fiscale'
     minors_auth:
@@ -115,4 +115,4 @@ it:
   devise:
     failure:
       user:
-        invalid_due_fiscal_code: La login è riservata per utenti con età compresa tra i 16 e i 18 anni. Tutti gli utenti maggiorenni devo loggarsi con SPID, CIE o CNS
+        invalid_due_fiscal_code: L'accesso con Email è riservato agli utenti con età compresa tra i 16 e i 18 anni. Gli utenti maggiorenni devono accedere con SPID, CIE o CNS

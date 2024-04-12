@@ -31,7 +31,7 @@ en:
       failure:
         invalid_fiscal_code_list: "Invalid fiscal code list: %{list}"
         invalid_fiscal_code: invalid
-        registration_reserved_minor: Registration is reserved for users aged between 16 and 18. All adult users must log in with SPID, CIE or CNS
+        registration_reserved_minor: Registration with Email is reserved for users aged between 16 and 18. Adult users must log in with SPID, CIE or CNS
         registration_reserved_major: Registration is reserved for users over the age of 16.
         fiscal_code_confirmation_message: '"Confirm fiscal code" does not match Fiscal code'
     minors_auth:
@@ -115,4 +115,4 @@ en:
   devise:
     failure:
       user:
-        invalid_due_fiscal_code: Login is reserved for users aged between 16 and 18. All adult users must log in with SPID, CIE or CNS
+        invalid_due_fiscal_code: Access with Email is reserved for users aged between 16 and 18. Adult users must log in with SPID, CIE or CNS
