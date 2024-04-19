@@ -6,7 +6,7 @@ module Decidim
     def call
       return broadcast(:invalid) unless @form.valid?
 
-      @user.fiscal_code = @form.fiscal_code
+      @user.fiscal_code = @form.fiscal_code if @form.fiscal_code.present?
       update_personal_data
       update_avatar
       update_password

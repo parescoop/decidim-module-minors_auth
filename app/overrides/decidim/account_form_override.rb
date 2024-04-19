@@ -12,12 +12,12 @@ module Decidim
       'P' => 9, 'R' =>10, 'S' =>11, 'T' => 12
     } unless Object.const_defined?('Decidim::AccountForm::MONTHS')
 
-    validates :fiscal_code, presence: true
+    # validates :fiscal_code, presence: true
 
-    validate :valid_fiscal_code
-    validate :minor_fiscal_code
+    validate :valid_fiscal_code, if: -> (a) { a.fiscal_code.present? } # NON presente all'update dell'account perchè disabled
+    validate :minor_fiscal_code, if: -> (a) { a.fiscal_code.present? } # NON presente all'update dell'account perchè disabled
 
-    validate :fiscal_code_unique_in_organization
+    validate :fiscal_code_unique_in_organization, if: -> (a) { a.fiscal_code.present? } # NON presente all'update dell'account perchè disabled
 
     private
 
