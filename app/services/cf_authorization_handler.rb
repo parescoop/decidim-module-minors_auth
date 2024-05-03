@@ -28,8 +28,8 @@ class CfAuthorizationHandler < Decidim::AuthorizationHandler
   end
 
   def birth_date
-    v = Date.parse("#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02d" % fiscal_code[9..10]}") rescue nil
-    v = Date.parse("#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02d" % (fiscal_code[9..10].to_i - 40).to_s}") rescue nil if v.nil?
+    v = Date.parse("#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02s" % (fiscal_code[9..10]).to_s}") rescue nil
+    v = Date.parse("#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02s" % (fiscal_code[9..10].to_i - 40).to_s}") rescue nil if v.nil?
     v
   end
 
