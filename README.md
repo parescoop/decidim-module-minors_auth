@@ -16,9 +16,16 @@ $ bundle exec rails decidim_minors_auth:install:migrations
 $ bundle exec rails db:migrate
 $ bundle exec rake assets:precompile
 ```
-## Contributori
+## Configurazione
 Nelle configurazioni di sistema (/system) abilitare l'autenticazione per i minorenni.
 Aggiungere tra i MIME type predefiniti consentiti "text/csv".
+
+Eventualmente abilitare integrazione con decidim-federa con:
+```bash
+# File: config/inìtializers/decidim-federa-*.rb
+config.authorization_handlers =  ["cf_authorization_handler"]
+```
+
 
 
 ## Contributori
