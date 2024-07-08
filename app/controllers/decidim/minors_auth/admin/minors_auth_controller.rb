@@ -63,7 +63,12 @@ module Decidim
 
         def download
           enforce_permission_to :vote_manager, :organization, setting: current_setting
-          send_data CSV.generate(write_headers: false) { |csv| @cfs.each { |a| csv << [a] } }, type: 'text/csv; charset=utf-8; header=present', disposition: "attachment; filename=#{params[:type]}.csv"
+          if params[:type] == "pending_users"
+            pending_votes = Decidim::Budgets::Order.where(:checked_out_at => nil, created_at: current_setting.vote_start_at.to_datetime.beginning_of_day..current_setting.vote_end_at.to_datetime.end_of_day).pluck(:decidim_user_id).uniq
+            send_data CSV.generate(write_headers: false) { |csv| Decidim::User.where(id: pending_votes).each { |a| csv << [a.email, a.name] } }, type: 'text/csv; charset=utf-8; header=present', disposition: "attachment; filename=#{params[:type]}.csv"
+          else
+            send_data CSV.generate(write_headers: false) { |csv| @cfs.each { |a| csv << [a] } }, type: 'text/csv; charset=utf-8; header=present', disposition: "attachment; filename=#{params[:type]}.csv"
+          end
         end
 
         def check_add_cfs
@@ -90,6 +95,7 @@ module Decidim
         helper_method :current_setting
 
         def cfs
+          return if params[:type] == "pending_users"
           @cfs ||= current_setting.send(params[:type])
         end
 

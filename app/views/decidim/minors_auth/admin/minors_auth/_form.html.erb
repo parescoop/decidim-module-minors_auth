@@ -21,6 +21,18 @@
     <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
       <%= form.date_field :vote_start_at, label: t(".vote_start_at") %>
       <%= form.date_field :vote_end_at, label: t(".vote_end_at") %>
+
+      <% if form.object.vote_start_at && form.object.vote_end_at %>
+        <% pending_votes = Decidim::Budgets::Order.where(:checked_out_at => nil, created_at: form.object.vote_start_at.to_datetime.beginning_of_day..form.object.vote_end_at.to_datetime.end_of_day).pluck(:decidim_user_id).uniq %>
+        <br/><br/>
+        <p>
+          <strong><%= t "decidim.budgets.admin.budgets.index.users_with_pending_orders" %></strong>:&nbsp;<%= pending_votes.count %>
+          <% if pending_votes.present? %>
+            -
+            <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :pending_users) %>
+          <% end %>
+          </p>
+      <% end %>
     </div>
     <div class="card ">
       <div class="card-divider ">
