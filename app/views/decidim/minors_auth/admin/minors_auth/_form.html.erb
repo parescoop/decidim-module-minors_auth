@@ -44,7 +44,7 @@
           -
           <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_residenti) %>
         </div>
-        <div class="row column">
+        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
           <%= form.text_field :add_resident_cf, label: t(".add_resident_cf"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
                               data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_check_add_cfs_path(type: :cf_residenti) } %>
         </div>
