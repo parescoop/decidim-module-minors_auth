@@ -19,6 +19,7 @@ en:
           not_in_list: The fiscal code is not present in the residents or city user list
           already_voted: The user has already voted offline
           generic_error: An error occurred, please enter your fiscal code into your account
+          already_vote_user: You have already voted offline, the vote cannot be authorized again!
     admin:
       models:
         user:

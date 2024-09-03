@@ -26,3 +26,9 @@ label[for="minors_auth_vote_end_at"] {
     font-size: 12px;
   }
 }
+
+.card.minors-auth-green {
+  .card-divider {
+    background-color: darkseagreen;
+  }
+}
