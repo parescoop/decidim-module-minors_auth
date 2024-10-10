@@ -38,8 +38,9 @@ module Decidim
     end
 
     def birth_date
-      v = Date.parse("#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02s" % (fiscal_code[9..10]).to_s}") rescue nil
-      v = Date.parse("#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02s" % (fiscal_code[9..10].to_i - 40).to_s}") rescue nil if v.nil?
+      century = fiscal_code[6..7].to_i < 24 ? '20' : '19' rescue '19'
+      v = Date.parse("#{century}#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02s" % (fiscal_code[9..10]).to_s}") rescue nil
+      v = Date.parse("#{century}#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr]}-#{"%02s" % (fiscal_code[9..10].to_i - 40).to_s}") rescue nil if v.nil?
       v
     end
 
