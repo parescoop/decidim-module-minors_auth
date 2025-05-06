@@ -10,7 +10,7 @@ Gem::Specification.new do |s|
   s.email = ["l.angelone@kapusons.it"]
   s.license = "AGPL-3.0"
   s.homepage = "https://github.com/parescoop/decidim-module-minors_auth"
-  s.required_ruby_version = ">= 2.7"
+  s.required_ruby_version = ">= 3.1.1"
 
   s.name = "decidim-minors_auth"
   s.summary = "A decidim Minors Auth module"
@@ -19,5 +19,5 @@ Gem::Specification.new do |s|
   s.files = Dir["{app,config,lib}/**/*", "LICENSE-AGPLv3.txt", "Rakefile", "README.md"]
 
   s.add_dependency "decidim-core", "~> #{Decidim::MinorsAuth.version}"
-  s.add_dependency "deface", '1.9.0'
+  s.add_dependency "deface", '~> 1.9.0'
 end

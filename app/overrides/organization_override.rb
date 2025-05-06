@@ -1,9 +1,15 @@
+require 'decidim/minors_auth/organization_enum'
+
 module Decidim
   class Organization
 
+    include Decidim::MinorsAuth::OrganizationEnum
     has_one :minors_auth_setting, class_name: "Decidim::MinorsAuth::Setting", foreign_key: :decidim_organization_id, dependent: :destroy
 
     after_create :need_create_minors_auth_setting
+
+    remove_enum("users_registration_mode")
+    enum users_registration_mode: [:enabled, :existing, :disabled, :minors], _prefix: true
 
     def sign_up_enabled?
       users_registration_mode_enabled? || users_registration_mode_minors?

@@ -1,23 +1,16 @@
-<div class="reveal__header">
-  <h3 class="reveal__title"><%= t(".list.#{params[:type]}") %></h3>
-  <button class="close-button" data-close aria-label="close"
-          type="button">
-    <span aria-hidden="true">&times;</span>
-  </button>
-</div>
-
-<div class="row">
-  <div class="columns medium-4 medium-centered">
+<div data-dialog-container>
+  <%= icon "information-line" %>
+  <h2 id="dialog-title-sign-up-newsletter-modal" data-dialog-title><%= t(".list.#{params[:type]}") %></h2>
+  <div>
     <% if @cfs.present? %>
       <p class="cfs"><%= @cfs.join(", ") %></p>
     <% else %>
-      <%= t('.empty_list') %>
+      <p><%= t('.empty_list') %></p>
     <% end %>
-
-    <div class="button--double form-general-submit">
-      <button class="button" type="button" data-close aria-label="close">
-        <%= t('.close') %>
-      </button>
-    </div>
   </div>
+</div>
+<div data-dialog-actions>
+  <button data-dialog-close="show-cfs" class="button button__sm md:button__lg button__secondary">
+    <%= t('.close') %>
+  </button>
 </div>

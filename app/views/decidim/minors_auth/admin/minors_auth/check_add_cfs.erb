@@ -1,19 +1,19 @@
-  <div class="reveal__header">
-    <h3 class="reveal__title"><%= t(".title") %></h3>
-    <button class="close-button" data-close aria-label="close"
-            type="button">
-      <span aria-hidden="true">&times;</span>
-    </button>
+<button type="button" data-dialog-close="show-confirmation-<%= params[:type] %>" data-dialog-closable="" aria-label="Chiudi modalità">×</button>
+<div data-dialog-container>
+  <%= icon "information-line" %>
+  <h2 id="dialog-title-show-confirmation-title" data-dialog-title><%= t(".title") %></h2>
+  <div>
+    <p class="my-8" id="dialog-title-show-confirmation-content">
+      <%= t('.content', fiscal_code: @current_cf) %>
+    </p>
   </div>
+</div>
 
-    <div class="row">
-      <div class="columns medium-4 medium-centered">
-        <%= t('.content', fiscal_code: @current_cf) %>
-        <div class="button--double form-general-submit">
-          <%= link_to t(".confirm"), decidim_admin_minors_auth.minors_add_cfs_path(fiscal_code: @current_cf, type: params[:type]), class: 'button' %>
-          <button class="button" type="button" data-close aria-label="close">
-            <%= t('.close') %>
-          </button>
-        </div>
-      </div>
-    </div>
+<div data-dialog-actions>
+  <%= link_to decidim_admin_minors_auth.minors_add_cfs_path(fiscal_code: @current_cf, type: params[:type]), class: "button button__sm md:button__lg button__primary" do %>
+    <%= t(".confirm") %>
+  <% end %>
+  <button data-dialog-close="show-confirmation-<%= params[:type] %>" class="button button__sm md:button__lg button__secondary">
+    <%= t('.close') %>
+  </button>
+</div>

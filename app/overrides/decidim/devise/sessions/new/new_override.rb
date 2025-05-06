@@ -6,7 +6,9 @@ Deface::Override.new(virtual_path: "decidim/devise/sessions/new",
                      closing_selector: "erb:contains('elsif current_organization.sign_up_enabled?')") do
   '
           <% if current_organization.sign_up_enabled? && current_organization.users_registration_mode_minors? %>
-            <%= t("decidim.minors_auth.sessions.new.help", link: link_to(t("decidim.devise.registrations.new.sign_up").try(:downcase), new_user_registration_path)).html_safe %>
+            <p>
+              <%= t("decidim.minors_auth.sessions.new.help", link: link_to(t("decidim.devise.registrations.new.sign_up").try(:downcase), new_user_registration_path)).html_safe %>
+            </p>
           <% elsif current_organization.sign_up_enabled? %>
 '
 end
@@ -23,27 +25,25 @@ Deface::Override.new(virtual_path: "decidim/devise/sessions/new",
                      disabled: defined?(Decidim::Federa),
                      insert_after: "erb:contains('current_organization.sign_in_enabled?')") do
   '
-  <div class="row collapse">
-    <div class="columns large-5 large-centered text-center page-title">
-      <p>
+      <div class="login__info text-center mt-12">
         <% if current_organization.sign_up_enabled? && current_organization.users_registration_mode_minors? %>
-          <%= t("decidim.minors_auth.sessions.new.help", link: link_to(t("decidim.devise.registrations.new.sign_up").try(:downcase), new_user_registration_path)).html_safe %>
+          <p>
+            <%= t("decidim.minors_auth.sessions.new.help", link: link_to(t("decidim.devise.registrations.new.sign_up").try(:downcase), new_user_registration_path)).html_safe %>
+          </p>
         <% elsif current_organization.sign_up_enabled? %>
           <p>
-            <%= t(".are_you_new?") %>
-            <%= link_to t(".register"), new_user_registration_path %>
+            <%= t("decidim.devise.sessions.new.are_you_new?") %>
+            <%= link_to t("decidim.devise.sessions.new.register"), new_user_registration_path %>
           </p>
         <% elsif current_organization.sign_in_enabled? %>
           <p>
-            <%= t(".sign_up_disabled") %>
+            <%= t("decidim.devise.sessions.new.sign_up_disabled") %>
           </p>
         <% else %>
           <p>
-            <%= t(".sign_in_disabled") %>
+            <%= t("decidim.devise.sessions.new.sign_in_disabled") %>
           </p>
         <% end %>
-      </p>
-    </div>
-  </div>
+      </div>
 '
 end

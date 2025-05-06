@@ -20,9 +20,10 @@ label[for="minors_auth_vote_end_at"] {
   }
 }
 
-#show-cfs {
-  width: 100% !important;
-  .cfs {
+[data-dialog] > #show-cfs-content {
+  //width: 100% !important;
+  //max-width: auto;
+  p.cfs {
     font-size: 12px;
   }
 }

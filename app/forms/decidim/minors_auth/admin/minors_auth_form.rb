@@ -2,6 +2,7 @@ module Decidim
   module MinorsAuth
     module Admin
       class MinorsAuthForm < Decidim::Form
+        include ActiveModel::Validations::Callbacks
 
         FORMAT_NO_CHECK_DIGIT = /([A-Z]{6})([\dL-V]{2})([ABCDEHLMPRST])([\dL-V]{2})([A-Z][\dL-V]{3})/
         FORMAT = /#{FORMAT_NO_CHECK_DIGIT}([A-Z])/
@@ -12,6 +13,7 @@ module Decidim
           'P' => 9, 'R' =>10, 'S' =>11, 'T' => 12
         }
 
+        before_validation :before_validation
 
         attribute :cf_residenti,                  Array[String]
         attribute :cf_residenti_file

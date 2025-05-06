@@ -34,6 +34,12 @@ module Decidim
         Decidim.register_assets_path File.expand_path("app/packs", root)
       end
 
+      initializer "decidim_privacy.register_icons" do
+        Decidim.icons.register(name: "wrench", icon: "settings-2-fill", category: "admin", description: "", engine: :decidim_minors_auth)
+        Decidim.icons.register(name: "info", icon: "information-fill", category: "admin", description: "", engine: :decidim_minors_auth)
+        Decidim.icons.register(name: "file-user-line", icon: "file-user-line", category: "admin", description: "", engine: :decidim_minors_auth)
+      end
+
       initializer "decidim_minors_auth.mount_routes", before: :add_routing_paths do
         Decidim::Core::Engine.routes.prepend do
           mount Decidim::MinorsAuth::Engine => "/"

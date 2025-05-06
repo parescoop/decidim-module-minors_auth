@@ -1,133 +1,89 @@
-<div class="card">
-  <div class="card-divider">
-    <h2 class="card-title flex--sbc">
-      <div>
-        <%= t "decidim.minors_auth.form.title" %>
+<div class="form__wrapper">
 
-        <a data-toggle="help-panel" class="label secondary">
-          <%= icon("info") %>
-          <%= t "decidim.minors_auth.form.help" %>
-        </a>
-      </div>
-    </h2>
-  </div>
-
-  <div class="card-section">
-    <div id="help-panel" class="callout help-text hide" data-toggler=".hide">
-      <p><strong><%= t ".help_title" %></strong></p>
-      <%= t ".help_html" %>
+  <div class="card" style="display: <%= current_user.roles.include?("vote_manager") ? 'none' : "" %>">
+    <div class="card-divider ">
+      <h2 class="card-title"><%= t("decidim.minors_auth.form.dates") %></h2>
     </div>
+    <div id="panel-date" class="card-section">
+      <div class="row column" >
+        <%= form.date_field :vote_start_at, label: t(".vote_start_at") %>
+        <%= form.date_field :vote_end_at, label: t(".vote_end_at") %>
 
-    <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
-      <%= form.date_field :vote_start_at, label: t(".vote_start_at") %>
-      <%= form.date_field :vote_end_at, label: t(".vote_end_at") %>
-
-      <% if form.object.vote_start_at && form.object.vote_end_at %>
-        <% pending_votes = Decidim::Budgets::Order.where(:checked_out_at => nil, created_at: form.object.vote_start_at.to_datetime.beginning_of_day..form.object.vote_end_at.to_datetime.end_of_day).pluck(:decidim_user_id).uniq %>
-        <br/><br/>
-        <p>
-          <strong><%= t "decidim.budgets.admin.budgets.index.users_with_pending_orders" %></strong>:&nbsp;<%= pending_votes.count %>
-          <% if pending_votes.present? %>
-            -
-            <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :pending_users) %>
-          <% end %>
+        <% if form.object.vote_start_at && form.object.vote_end_at %>
+          <% pending_votes = Decidim::Budgets::Order.where(:checked_out_at => nil, created_at: form.object.vote_start_at.to_datetime.beginning_of_day..form.object.vote_end_at.to_datetime.end_of_day).pluck(:decidim_user_id).uniq %>
+          <br/><br/>
+          <p>
+            <strong><%= t("decidim.budgets.admin.budgets.index.users_with_pending_orders") %></strong>:&nbsp;<%= pending_votes.count %>
+            <% if pending_votes.present? %>
+              -
+              <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :pending_users) %>
+            <% end %>
           </p>
-      <% end %>
-    </div>
-    <div class="card ">
-      <div class="card-divider ">
-        <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_residenti") %></h2>
-      </div>
-      <div class="card-section">
-        <div class="row column">
-          <%= link_to t(".show_all"), 'javascript: void(0);', data: { toggle: "cfs", open: "show-cfs", "open-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_residenti)}  %>
-          -
-          <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_residenti) %>
-        </div>
-        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
-          <%= form.text_field :add_resident_cf, label: t(".add_resident_cf"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
-                              data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_check_add_cfs_path(type: :cf_residenti) } %>
-        </div>
-        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
-          <%= form.file_field :cf_residenti_file, label: t(".cf_residenti_file") %>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-divider ">
-        <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_non_residenti") %></h2>
-      </div>
-      <div class="card-section">
-        <div class="row column">
-          <%= link_to t(".show_all"), 'javascript: void(0);', data: { toggle: "cfs", open: "show-cfs", "open-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_non_residenti)}  %>
-          -
-          <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_non_residenti) %>
-        </div>
-        <div class="row column">
-          <%= form.text_field :add_city_user_cf, label: t(".add_city_user_cf"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
-                              data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_check_add_cfs_path(type: :cf_non_residenti) } %>
-        </div>
-        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
-          <%= form.file_field :cf_non_residenti_file, label: t(".cf_non_residenti_file") %>
-        </div>
-      </div>
-    </div>
-    <div class="card minors-auth-green">
-      <div class="card-divider ">
-        <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_offline_votes") %></h2>
-      </div>
-      <div class="card-section">
-        <div class="row column">
-          <%= link_to t(".show_all"), 'javascript: void(0);', data: { toggle: "cfs", open: "show-cfs", "open-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_offline_votes)}  %>
-          -
-          <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_offline_votes) %>
-        </div>
-        <div class="row column">
-          <%= form.text_field :search_authorization, label: t(".search_authorization"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
-            data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_auth_check_path } %>
-        </div>
-        <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none': ""%>">
-          <%= form.file_field :cf_offline_votes_file, label: t(".cf_offline_votes_file") %>
-        </div>
+        <% end %>
       </div>
     </div>
   </div>
+
+  <div class="card ">
+    <div class="card-divider ">
+      <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_residenti") %></h2>
+    </div>
+    <div class="card-section">
+      <div class="row column">
+        <%= link_to t(".show_all"), 'javascript: void(0);', data: { dialog_open: "show-cfs", "dialog-remote-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_residenti) } %>
+        -
+        <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_residenti) %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :add_resident_cf, label: t(".add_resident_cf"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
+                            data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_check_add_cfs_path(type: :cf_residenti) } %>
+      </div>
+      <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none' : "" %>">
+        <%= form.file_field :cf_residenti_file, label: t(".cf_residenti_file") %>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-divider ">
+      <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_non_residenti") %></h2>
+    </div>
+    <div class="card-section">
+      <div class="row column">
+        <%= link_to t(".show_all"), 'javascript: void(0);', data: { dialog_open: "show-cfs", "dialog-remote-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_non_residenti) } %>
+        -
+        <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_non_residenti) %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :add_city_user_cf, label: t(".add_city_user_cf"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
+                            data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_check_add_cfs_path(type: :cf_non_residenti) } %>
+      </div>
+      <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none' : "" %>">
+        <%= form.file_field :cf_non_residenti_file, label: t(".cf_non_residenti_file") %>
+      </div>
+    </div>
+  </div>
+  <div class="card minors-auth-green">
+    <div class="card-divider ">
+      <h2 class="card-title"><%= t("decidim.minors_auth.form.cf_offline_votes") %></h2>
+    </div>
+    <div class="card-section">
+      <div class="row column">
+        <%= link_to t(".show_all"), 'javascript: void(0);', data: { dialog_open: "show-cfs", "dialog-remote-url": decidim_admin_minors_auth.minors_auth_list_path(type: :cf_offline_votes) } %>
+        -
+        <%= link_to t(".download_csv"), decidim_admin_minors_auth.minors_auth_download_path(type: :cf_offline_votes) %>
+      </div>
+      <div class="row column">
+        <%= form.text_field :search_authorization, label: t(".search_authorization"), placeholder: t('.placeholder'), minlength: 16, maxlength: 16,
+                            data: { "minors-auth-open-url": decidim_admin_minors_auth.minors_auth_check_path } %>
+      </div>
+      <div class="row column" style="display: <%= current_user.roles.include?("vote_manager") ? 'none' : "" %>">
+        <%= form.file_field :cf_offline_votes_file, label: t(".cf_offline_votes_file") %>
+      </div>
+    </div>
+  </div>
+
+
 </div>
 
-<script>
-    $(document).ready(()=>{
-        $("form.edit_minors_auth").keypress(function (event) {
-            if (event.keyCode == 13) {
-            }
-        });
-
-        function initKeyPress(inputSelector, modalSelector) {
-            $(inputSelector).keypress(function (event) {
-                if (event.keyCode == 13) {
-                    event.preventDefault();
-                    const link = event.currentTarget;
-                    const $modal = $(modalSelector);
-                    $modal.html("<div class='loading-spinner'></div>");
-                    $.ajax({
-                        type: "get",
-                        url: link.dataset.minorsAuthOpenUrl,
-                        data: { fiscal_code: event.currentTarget.value },
-                        success: (html) => {
-                            const $html = $(html);
-                            $modal.html($html);
-                            $modal.foundation("open");
-                        },
-                        error: function (request, status, error) {
-                            $modal.html(`<h3>${status}</h3><p>${error}</p>`);
-                        }
-                    });
-                    $modal.foundation("open");
-                }
-            });
-        };
-
-        initKeyPress("input#minors_auth_add_resident_cf", '#show-confirmation-cf-resident')
-        initKeyPress("input#minors_auth_add_city_user_cf", '#show-confirmation-cf-city-user')
-        initKeyPress("input#minors_auth_search_authorization", '#show-cfs')
-    });
-</script>
+<%= append_javascript_pack_tag "decidim_minors_auth" %>
+<%= append_stylesheet_pack_tag "decidim_minors_auth" %>

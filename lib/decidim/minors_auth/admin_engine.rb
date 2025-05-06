@@ -50,6 +50,7 @@ module Decidim
           menu.add_item :minors_auth_settings,
                         I18n.t("menu.minors_auth", scope: "decidim.admin"),
                         decidim_admin_minors_auth.edit_minors_auth_path(id: setting),
+                        icon_name: "file-user-line",
                         position: 7,
                         if: allowed_to?(:update, :organization, {organization: current_organization}, [::Decidim::Admin::Permissions, Decidim::MinorsAuth::VoteManagerPermissions])
           if current_user.roles.include?("vote_manager")

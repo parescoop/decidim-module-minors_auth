@@ -37,6 +37,7 @@ en:
         fiscal_code_confirmation_message: '"Confirm fiscal code" does not match Fiscal code'
     minors_auth:
       form:
+        dates: Vote dates
         title: Edit the authorization of fiscal codes
         cf_residenti: Fiscal codes of residents
         cf_residenti_file: Import file fiscal codes of residents

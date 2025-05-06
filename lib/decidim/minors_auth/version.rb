@@ -4,7 +4,7 @@ module Decidim
   # This holds the decidim-meetings version.
   module MinorsAuth
     def self.version
-      "0.26.8"
+      "0.28.0"
     end
   end
 end

@@ -37,6 +37,7 @@ it:
         fiscal_code_confirmation_message: '"Conferma codice fiscale" non corrisponde a Codice fiscale'
     minors_auth:
       form:
+        dates: Date della votazione
         title: Modifica l'autorizzazione dei codici fiscali
         cf_residenti: Codici fiscali dei residenti
         cf_residenti_file: Import file codice fiscali dei residenti
