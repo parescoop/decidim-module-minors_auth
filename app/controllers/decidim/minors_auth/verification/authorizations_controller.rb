@@ -10,7 +10,8 @@ module Decidim
 
           handler = Decidim::MinorsAuth::Utils.run_cf_authorization(current_user, current_user.fiscal_code)
           if handler && handler.valid? && Decidim::Authorization.find_by(user: handler.user, name: handler.handler_name).try(:granted?)
-            redirect_to(decidim_verifications.authorizations_path, flash: { notice: I18n.t('.new.granted', scope: 'decidim.authorizations') }) && return
+            redirect_to(stored_location_for(resource || :user) || decidim.root_path, flash: { notice: I18n.t('.new.granted', scope: 'decidim.authorizations') }) && return
+            # redirect_to(decidim_verifications.authorizations_path, flash: { notice: I18n.t('.new.granted', scope: 'decidim.authorizations') }) && return
           end
 
           message = handler.errors.messages.dig(:document_number).last rescue I18n.t('.new.ungranted', scope: 'decidim.authorizations')
