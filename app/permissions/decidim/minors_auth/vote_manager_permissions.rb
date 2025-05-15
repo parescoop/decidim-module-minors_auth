@@ -4,6 +4,7 @@ module Decidim
   module MinorsAuth
     class VoteManagerPermissions < Decidim::DefaultPermissions
       def permissions
+        return Decidim::Admin::UserManagerPermissions.new(user, permission_action, context).permissions if user_manager?
         return permission_action unless user_can_edit?
 
         allow! if user.admin?
@@ -25,6 +26,10 @@ module Decidim
 
       def vote_manager?
         user && !user.admin? && user.role?("vote_manager")
+      end
+
+      def user_manager?
+        user && !user.admin? && user.role?("user_manager")
       end
 
       def organization
