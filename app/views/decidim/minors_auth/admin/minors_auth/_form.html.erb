@@ -9,6 +9,8 @@
         <%= form.date_field :vote_start_at, label: t(".vote_start_at") %>
         <%= form.date_field :vote_end_at, label: t(".vote_end_at") %>
 
+        <%= form.text_field :component_id, label: t(".component_id") %>
+
         <% if form.object.vote_start_at && form.object.vote_end_at %>
           <% pending_votes = Decidim::Budgets::Order.where(:checked_out_at => nil, created_at: form.object.vote_start_at.to_datetime.beginning_of_day..form.object.vote_end_at.to_datetime.end_of_day).pluck(:decidim_user_id).uniq %>
           <br/><br/>

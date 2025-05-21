@@ -43,7 +43,14 @@ module Decidim
             @current_cf = params[:fiscal_code].try(:upcase)
             handler = Decidim::AuthorizationHandler.handler_for("cf_authorization_handler", { user: current_user, document_number: @current_cf })
             @auths = Decidim::Authorization.where(unique_id: handler.unique_id).pluck(:decidim_user_id)
-            @votes = Decidim::Budgets::Order.where(decidim_user_id: @auths, checked_out_at: current_setting.vote_start_at.to_datetime.beginning_of_day..current_setting.vote_end_at.to_datetime.end_of_day)
+            if current_setting.component_id.present?
+              c = Decidim::Component.find(current_setting.component_id)
+              survey = Decidim::Surveys::Survey.find_by(component: c)
+              questionnaire = Decidim::Forms::Questionnaire.find_by(questionnaire_for: survey)
+              @votes = questionnaire.answers.where(user: @auths & Decidim::User.where(fiscal_code: @current_cf).ids, created_at: current_setting.vote_start_at.to_datetime.beginning_of_day..current_setting.vote_end_at.to_datetime.end_of_day)
+            else
+              @votes = Decidim::Budgets::Order.where(decidim_user_id: @auths, checked_out_at: current_setting.vote_start_at.to_datetime.beginning_of_day..current_setting.vote_end_at.to_datetime.end_of_day)
+            end
             @votes_offline = current_setting.cf_offline_votes.include?(@current_cf)
           end
           render :check, layout: false

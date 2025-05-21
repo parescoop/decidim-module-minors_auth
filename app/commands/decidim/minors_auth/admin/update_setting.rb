@@ -26,6 +26,7 @@ module Decidim
           setting.update!(
             vote_start_at: form.vote_start_at,
             vote_end_at: form.vote_end_at,
+            component_id: form.component_id,
             cf_residenti: form.cf_residenti,
             cf_residenti_file: form.cf_residenti_file,
             cf_non_residenti: form.cf_non_residenti,

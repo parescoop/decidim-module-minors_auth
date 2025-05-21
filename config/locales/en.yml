@@ -13,6 +13,7 @@ en:
         ungranted: "An error occurred while verifying your fiscal code"
     authorization_handlers:
       cf_authorization_handler:
+        document_number: Document number
         name: "Check fiscale code"
         explanation: "Get authorization"
         errors:
@@ -75,6 +76,7 @@ en:
             add_city_user_cf: Add city user fiscal code to list
             add_resident_cf: Add resident fiscal code to list
             placeholder: Type fiscal code and press enter
+            component_id: Component ID
             help_title: "Compilation guide"
             help_html: "Enter the fiscale codes manually or via CSV import. Uploading the file overwrites any fiscal code entered manually"
             vote_start_at: Vote start at

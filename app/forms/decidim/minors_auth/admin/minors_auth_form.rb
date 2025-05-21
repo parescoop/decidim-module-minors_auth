@@ -23,6 +23,7 @@ module Decidim
         attribute :cf_offline_votes_file
         attribute :vote_start_at,                 Date
         attribute :vote_end_at,                   Date
+        attribute :component_id,                  String
 
         attribute :search_authorization
         attribute :add_city_user_cf

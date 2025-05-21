@@ -22,7 +22,7 @@ module Decidim
             # redirect_to(decidim_verifications.authorizations_path, flash: { notice: I18n.t('.new.granted', scope: 'decidim.authorizations') }) && return
           end
 
-          message = handler.errors.messages.dig(:document_number).last rescue I18n.t('.new.ungranted', scope: 'decidim.authorizations')
+          message = handler.errors.messages.dig(:document_number).last || I18n.t('.new.ungranted', scope: 'decidim.authorizations') rescue I18n.t('.new.ungranted', scope: 'decidim.authorizations')
           redirect_to(decidim_verifications.authorizations_path, flash: { error: message })
         end
 

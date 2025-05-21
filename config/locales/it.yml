@@ -10,9 +10,10 @@ it:
       new:
         missing: "Compila il codice fiscale e riprova"
         granted: "Verifica del codice fiscale completata con successo."
-        ungranted: "Si è verificato un errore durante la verifica del codice fiscale"
+        ungranted: "La verifica del codice fiscale NON è stata completata con successo."
     authorization_handlers:
       cf_authorization_handler:
+        document_number: Numero documento
         name: "Verifica codice fiscale"
         explanation: "Ottieni l'autorizzazione"
         errors:
@@ -75,6 +76,7 @@ it:
             placeholder: Digita il codice fiscale e premi invio.
             add_city_user_cf: Aggiungi codice fiscale alla lista dei city user
             add_resident_cf: Aggiungi codice fiscale alla lista dei residenti
+            component_id: ID del componente della consultazione (Survey)
             help_title: "Guida alla compilazione"
             help_html: "Inserisci i codici fiscali manualmente o tramite import CSV. L'upload del file sovrascrive ogni codice fiscale inserito manualmente"
             vote_start_at: Data inizio votazione
