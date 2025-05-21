@@ -18,9 +18,10 @@ class CfAuthorizationHandler < Decidim::AuthorizationHandler
   attribute :intro_text, String
 
   validate :verify_fiscal_code
+
   def metadata
     super.merge(
-      gender: document_number[9,2].to_i > 40 ? 'woman' : 'man',
+      gender: document_number[9, 2].to_i > 40 ? 'woman' : 'man',
       age: birth_date,
       fiscal_code: document_number&.upcase,
     )
@@ -32,7 +33,6 @@ class CfAuthorizationHandler < Decidim::AuthorizationHandler
     v = Date.parse("#{century}#{document_number[6..7]}-#{"%02d" % Decidim::User::MONTHS[document_number[8].chr.try(:upcase)]}-#{"%02d" % (document_number[9..10].to_i - 40).to_i}") rescue nil if v.nil?
     v
   end
-
 
   def unique_id
     Digest::MD5.hexdigest(
@@ -47,6 +47,19 @@ class CfAuthorizationHandler < Decidim::AuthorizationHandler
       errors.add(:document_number, I18n.t(".generic_error2", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
       return false
     end
+
+    auts = Decidim::Authorization.where(user: user, name: 'cf_authorization_handler')
+    if auts.present? #&& !auts.map { |a| a.metadata.try(:[], "fiscal_code") }.include?(document_number)
+      errors.add(:document_number, I18n.t(".generic_error3", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
+      return false
+    end
+
+    auts2 = Decidim::Authorization.where(name: 'cf_authorization_handler').where.not(id: user.try(:id)).select { |a| a.metadata.try(:[], "fiscal_code") == document_number&.upcase }
+    if auts2.present? && !auts2.map { |a| a.user }.include?(user)
+      errors.add(:document_number, I18n.t(".generic_error2", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
+      return false
+    end
+
     if document_number.blank?
       errors.add(:document_number, I18n.t(".generic_error", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
     else

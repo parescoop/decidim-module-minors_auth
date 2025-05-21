@@ -21,6 +21,7 @@ it:
           already_voted: L'utente che ha già votato offline non può essere autorizzato nuovamente
           generic_error: Si è verificato un errore, si prega di inserire il proprio codice fiscale nell'account
           generic_error2: Questo codice fiscale è associato ad un altro utente
+          generic_error3: Non puoi modificare il codice fiscale dell'utente
           already_vote_user: Hai già votato offline, il voto non può essere nuovamente autorizzato!
     admin:
       models:

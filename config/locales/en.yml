@@ -21,6 +21,7 @@ en:
           already_voted: The user has already voted offline
           generic_error: An error occurred, please enter your fiscal code into your account
           generic_error2: This fiscal code is associated with another user
+          generic_error3: You cannot change the user's tax code
           already_vote_user: You have already voted offline, the vote cannot be authorized again!
     admin:
       models:
