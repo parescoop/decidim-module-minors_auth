@@ -20,6 +20,7 @@ it:
           not_in_list: Il codice fiscale non è presente nell'elenco dei residenti o dei city user
           already_voted: L'utente che ha già votato offline non può essere autorizzato nuovamente
           generic_error: Si è verificato un errore, si prega di inserire il proprio codice fiscale nell'account
+          generic_error2: Questo codice fiscale è associato ad un altro utente
           already_vote_user: Hai già votato offline, il voto non può essere nuovamente autorizzato!
     admin:
       models:

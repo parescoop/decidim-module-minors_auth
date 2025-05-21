@@ -20,17 +20,16 @@ class CfAuthorizationHandler < Decidim::AuthorizationHandler
   validate :verify_fiscal_code
   def metadata
     super.merge(
-      extras: {
-        gender: document_number[9,2].to_i > 40 ? 'woman' : 'man',
-        age: birth_date
-      }
+      gender: document_number[9,2].to_i > 40 ? 'woman' : 'man',
+      age: birth_date,
+      fiscal_code: document_number&.upcase,
     )
   end
 
   def birth_date
-    century = fiscal_code[6..7].to_i < ((Date.today).year % 100) ? '20' : '19' rescue '19'
-    v = Date.parse("#{century}#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr.try(:upcase)]}-#{"%02d" % (fiscal_code[9..10]).to_i}") rescue nil
-    v = Date.parse("#{century}#{fiscal_code[6..7]}-#{"%02d" % MONTHS[fiscal_code[8].chr.try(:upcase)]}-#{"%02d" % (fiscal_code[9..10].to_i - 40).to_i}") rescue nil if v.nil?
+    century = document_number[6..7].to_i < ((Date.today).year % 100) ? '20' : '19' rescue '19'
+    v = Date.parse("#{century}#{document_number[6..7]}-#{"%02d" % Decidim::User::MONTHS[document_number[8].chr.try(:upcase)]}-#{"%02d" % (document_number[9..10]).to_i}") rescue nil
+    v = Date.parse("#{century}#{document_number[6..7]}-#{"%02d" % Decidim::User::MONTHS[document_number[8].chr.try(:upcase)]}-#{"%02d" % (document_number[9..10].to_i - 40).to_i}") rescue nil if v.nil?
     v
   end
 
@@ -44,6 +43,10 @@ class CfAuthorizationHandler < Decidim::AuthorizationHandler
   private
 
   def verify_fiscal_code
+    if user.organization.users.where(fiscal_code: document_number&.upcase).where.not(id: user.try(:id)).present? && document_number.present?
+      errors.add(:document_number, I18n.t(".generic_error2", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
+      return false
+    end
     if document_number.blank?
       errors.add(:document_number, I18n.t(".generic_error", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
     else
