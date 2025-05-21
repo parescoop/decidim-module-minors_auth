@@ -49,7 +49,7 @@ class CfAuthorizationHandler < Decidim::AuthorizationHandler
     end
 
     auts = Decidim::Authorization.where(user: user, name: 'cf_authorization_handler')
-    if auts.present? #&& !auts.map { |a| a.metadata.try(:[], "fiscal_code") }.include?(document_number)
+    if auts.present? && !auts.map { |a| a.metadata.try(:[], "fiscal_code") }.include?(document_number)
       errors.add(:document_number, I18n.t(".generic_error3", scope: 'decidim.authorization_handlers.cf_authorization_handler.errors'))
       return false
     end
