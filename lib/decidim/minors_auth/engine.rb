@@ -16,18 +16,6 @@ module Decidim
       end
 
       routes do
-        devise_scope :user do
-          match(
-            "/users/sign_up",
-            to: "registrations#new",
-            via: [:get]
-          )
-          match(
-            "/users",
-            to: "registrations#create",
-            via: [:post]
-          )
-        end
       end
 
       initializer "decidim_minors_auth.webpacker.assets_path" do
@@ -48,6 +36,17 @@ module Decidim
 
       overrides = "#{Decidim::MinorsAuth::Engine.root}/app/overrides"
       config.to_prepare do
+        Decidim::AccountForm.include(Decidim::MinorsAuth::AccountFormOverride)
+        Decidim::UpdateAccount.prepend(Decidim::MinorsAuth::UpdateAccountOverride)
+
+        Decidim::RegistrationForm.include(Decidim::MinorsAuth::RegistrationFormOverride)
+        Decidim::CreateRegistration.include(Decidim::MinorsAuth::CreateRegistrationOverride)
+
+        Decidim::User.include(Decidim::MinorsAuth::UserOverride)
+
+        Decidim::Organization.include(Decidim::MinorsAuth::OrganizationOverride)
+        Decidim::System::UpdateOrganizationForm.include(Decidim::MinorsAuth::UpdateOrganizationFormOverride)
+
         Rails.autoloaders.main.ignore(overrides)
         Dir.glob("#{overrides}/**/*_override.rb").each do |override|
           load override
